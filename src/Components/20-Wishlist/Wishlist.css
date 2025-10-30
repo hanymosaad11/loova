@@ -135,6 +135,19 @@
   border-bottom: none; /* هيلغي خط آخر صف */
 }
 /* ---------------- Card View (Mobile ≤768px) ---------------- */
+@media (max-width: 992px) {
+  .wishlist-container .add-to-cart {
+    margin-top: 10px;
+    margin-left: 0;
+  }
+  .wishlist-container .quick-view,
+  .wishlist-container .add-to-cart {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    padding: 12px 0;
+  }
+}
 @media (max-width: 768px) {
   /* Hide the table headers */
   .wishlist-container .wishlist-table thead {
@@ -215,10 +228,45 @@
     font-size: 13px;
     padding: 12px 0;
   }
+  .wishlist-container .add-to-cart {
+    margin-top: 10px;
+    margin-left: 0;
+  }
+  .wishlist-container .product-info {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* تأكيد إن الصورة فوق والاسم تحت */
+  .wishlist-container .product-img {
+    display: block;
+    margin: 0 auto 10px auto;
+  }
+
+  .wishlist-container .product-info span {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+  }
+
+  /* نرفع الزرار فوق بحيث ميبعدش الاسم */
+  .wishlist-container .remove-btn {
+    top: 8px;
+    right: 8px;
+    left: auto;
+    transform: none;
+  }
 }
 
 /* ---------------- Extra small (≤480px) ---------------- */
 @media (max-width: 480px) {
+  .wishlist-container .breadcrumb {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 1rem 0 2rem 1rem;
+  }
   .wishlist-container h2 {
     font-size: 18px;
   }

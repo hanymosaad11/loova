@@ -1,0 +1,137 @@
+/* ================= GLOBAL CONTAINER ================= */
+.product-selector {
+  max-width: 700px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px 50px;
+  text-align: center;
+}
+
+/* ================= TITLE ================= */
+.product-selector .title {
+  color: #9f1915;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* ================= PRODUCT ITEM ================= */
+.product-selector .product-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 40px;
+  gap: 40px;
+}
+
+.product-selector .product-image {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ================= OPTIONS ================= */
+.product-selector .product-options {
+  text-align: left;
+}
+
+.product-selector .option-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9c9895;
+  margin-bottom: 15px;
+}
+
+.product-selector .option-group {
+  margin-bottom: 18px;
+}
+
+/* ================= COLORS ================= */
+.product-selector .color-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-selector .color-circle {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.product-selector .color-circle.active {
+  position: relative;
+}
+
+.product-selector .color-circle.active::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+/* ================= SIZES ================= */
+.product-selector .size-options {
+  display: flex;
+  gap: 10px;
+}
+
+.product-selector .size-btn {
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f8f8f8;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.product-selector .size-btn.active {
+  border-color: #ff3200;
+}
+
+/* ================= ADD TO CART ================= */
+.product-selector .add-to-cart-btn {
+  background: #ff9c00;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 36px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.product-selector .add-to-cart-btn:hover {
+  background: #e59500;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+  .product-selector .product-item {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .product-selector .product-options {
+    text-align: center;
+  }
+  .product-selector .color-options {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+}

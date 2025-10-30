@@ -1,0 +1,342 @@
+/* Overlay */
+.cp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Panel */
+.cp-overlay .cp-panel {
+  width: 420px;
+  max-width: 95%;
+  height: calc(100vh - 40px);
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.cp-overlay .cp-header {
+  padding: 22px 20px 10px 20px;
+  position: relative;
+}
+
+.cp-overlay .cp-title {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.cp-overlay .cp-sub {
+  margin: 0 0 12px 0;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cp-overlay .cp-remaining {
+  color: #9f1915;
+  font-weight: 700;
+}
+
+/* Progress area */
+.cp-overlay .cp-progress-wrap {
+  position: relative;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+.cp-overlay .cp-progress-bar-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.cp-overlay .cp-progress-fill {
+  height: 8px;
+  background: #ff9f00;
+  border-radius: 40px;
+  box-shadow: 0 3px 8px rgba(255, 159, 0, 0.25);
+  transition: width 0.12s linear;
+}
+
+/* truck icon */
+.cp-overlay .cp-truck {
+  position: absolute;
+  top: -1px;
+  transform: translateX(-20%);
+  width: 30px;
+  height: 30px;
+  cursor: grab;
+  user-select: none;
+  z-index: 20;
+  transition: left 0.12s linear;
+}
+
+.cp-overlay .cp-truck img {
+  width: 30px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.033));
+}
+
+/* Close button */
+.cp-overlay .cp-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  cursor: pointer;
+  color: #222;
+}
+
+/* List area */
+.cp-overlay .cp-list {
+  flex: 1;
+  padding: 10px 20px 20px 20px;
+  overflow-y: auto;
+}
+
+/* Empty */
+.cp-overlay .cp-empty {
+  color: #8a8a8a;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* Item card */
+.cp-overlay .cp-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  gap: 12px;
+}
+
+.cp-overlay .cp-thumb {
+  flex: 0 0 70px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cp-overlay .cp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Footer */
+.cp-overlay .cp-footer {
+  position: relative; /* شيل الabsolute */
+  padding: 18px 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 1)
+  );
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.199);
+}
+
+.cp-overlay .cp-subtotal {
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cp-overlay .cp-subtotal-amount {
+  font-weight: 700;
+}
+
+/* CTA buttons */
+.cp-overlay .cp-cta {
+  display: block;
+}
+
+.cp-overlay .cp-checkout {
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: #ff9f00;
+  color: #ffffff;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.cp-overlay .cp-view {
+  width: 50%;
+  margin: 0 auto;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #c94b2f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* note */
+.cp-overlay .cp-note {
+  text-align: center;
+  color: #8a8a8a;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+  .cp-overlay .cp-panel {
+    width: 380px;
+  }
+}
+
+/* Tablet - أقل من 992px */
+@media (max-width: 992px) {
+  .cp-panel {
+    width: 360px;
+  }
+
+  .cp-title {
+    font-size: 18px;
+  }
+
+  .cp-sub {
+    font-size: 11px;
+  }
+
+  .cp-checkout,
+  .cp-view {
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+
+  .cp-thumb {
+    flex: 0 0 60px;
+    height: 60px;
+  }
+}
+
+/* Mobile - أقل من 768px */
+@media (max-width: 768px) {
+  .cp-overlay .cp-overlay {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cp-overlay .cp-panel {
+    width: 100%;
+    height: 80vh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .cp-overlay .cp-header {
+    padding: 16px;
+  }
+
+  .cp-overlay .cp-title {
+    font-size: 17px;
+  }
+
+  .cp-overlay .cp-sub {
+    font-size: 11px;
+  }
+
+  .cp-overlay .cp-progress-wrap {
+    height: 24px;
+  }
+
+  .cp-overlay .cp-progress-bar-bg {
+    height: 6px;
+  }
+
+  .cp-overlay .cp-truck {
+    width: 24px;
+  }
+
+  .cp-overlay .cp-truck img {
+    width: 24px;
+  }
+
+  .cp-overlay .cp-footer {
+    padding: 14px 16px;
+  }
+
+  .cp-overlay .cp-checkout {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .cp-overlay .cp-view {
+    width: 70%;
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile - أقل من 480px */
+@media (max-width: 480px) {
+  .cp-overlay .cp-title {
+    font-size: 16px;
+  }
+
+  .cp-overlay .cp-sub {
+    font-size: 10px;
+  }
+
+  .cp-overlay .cp-checkout {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .cp-overlay .cp-view {
+    font-size: 11px;
+    width: 80%;
+  }
+
+  .cp-overlay .cp-note {
+    font-size: 11px;
+  }
+}
+
+/* Extra Small - أقل من 360px */
+@media (max-width: 360px) {
+  .cp-overlay .cp-panel {
+    width: 100%;
+    height: 85vh;
+  }
+
+  .cp-overlay .cp-thumb {
+    flex: 0 0 55px;
+    height: 55px;
+  }
+
+  .cp-overlay .cp-checkout,
+  .cp-overlay .cp-view {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .cp-overlay .cp-title {
+    font-size: 15px;
+  }
+}

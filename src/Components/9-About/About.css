@@ -1,14 +1,21 @@
+/* =======================================================
+   ABOUT PAGE — GLOBAL STYLES
+======================================================= */
 .about-page {
   color: #333;
   line-height: 1.6;
 }
 
-/* breadcrumb — ABSOLUTE top-left */
+/* =======================================================
+   HERO SECTION & BREADCRUMB
+======================================================= */
+
+/* Breadcrumb — Positioned at top-left corner */
 .about-page .hero-breadcrumb {
   position: absolute;
-  top: 1.6rem; /* distance from top */
-  left: 7rem; /* distance from left */
-  z-index: 4; /* above everything */
+  top: 1.6rem;
+  left: 7rem;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -18,7 +25,7 @@
   color: rgba(255, 255, 255, 0.95);
 }
 
-/* breadcrumb link styles */
+/* Breadcrumb link styles */
 .about-page .hero-breadcrumb .bc-home {
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
@@ -28,7 +35,7 @@
   text-decoration: underline;
 }
 
-/* separator and current */
+/* Breadcrumb separator & current item */
 .about-page .hero-breadcrumb .bc-sep {
   opacity: 0.65;
 }
@@ -37,7 +44,7 @@
   color: black;
 }
 
-/* Hero */
+/* Hero section background & overlay */
 .about-page .about-hero {
   background: url("/img/about.png") no-repeat center 10%;
   background-size: cover;
@@ -50,7 +57,6 @@
   color: #fff;
   position: relative;
 }
-
 .about-page .about-hero h1 {
   font-size: 2.5rem;
   font-weight: bold;
@@ -71,10 +77,12 @@
   width: 100%;
   height: 100%;
   background: rgba(159, 25, 21, 0.35);
-  z-index: 1; /* فوق الباكجروند */
+  z-index: 1; /* Overlay above background */
 }
 
-/* About Info */
+/* =======================================================
+   ABOUT INFO SECTION
+======================================================= */
 .about-page .about-info {
   display: flex;
   justify-content: space-between;
@@ -91,6 +99,8 @@
   margin-top: 0.5rem;
   font-size: 0.79rem;
 }
+
+/* Images container */
 .about-page .about-images {
   flex: 1;
   position: relative;
@@ -110,6 +120,8 @@
   border-radius: 10px;
   margin: 5px 0;
 }
+
+/* Main image box with background layer */
 .about-page .about-images .img-box {
   position: relative;
   display: inline-block;
@@ -133,10 +145,11 @@
   object-position: top center;
   border-radius: 10px;
   margin: 5px 0;
-  border-radius: 10px;
 }
 
-/* Stats */
+/* =======================================================
+   STATS SECTION
+======================================================= */
 .about-page .about-stats {
   display: flex;
   justify-content: space-around;
@@ -171,10 +184,14 @@
   margin: 2px;
 }
 
-/* Testimonials */
+/* =======================================================
+   TESTIMONIALS SECTION
+======================================================= */
 .about-testimonials {
   margin: 3rem auto;
 }
+
+/* Header & navigation controls */
 .about-page .testimonials-header {
   display: flex;
   align-items: center;
@@ -183,7 +200,6 @@
   margin: 38px 0 18px;
   position: relative;
 }
-
 .about-page .testimonials-header h3 {
   margin: 0;
   font-size: 1.4rem;
@@ -192,7 +208,7 @@
   font-weight: 700;
 }
 
-/* arrows placed to the right side (floating) */
+/* Arrow controls */
 .about-page .testimonials-controls {
   position: absolute;
   right: 0;
@@ -202,7 +218,7 @@
   gap: 10px;
 }
 
-/* circular control buttons */
+/* Circular control buttons */
 .about-page .ctrl {
   width: 34px;
   height: 34px;
@@ -221,33 +237,31 @@
   cursor: default;
 }
 .about-page .ctrl-left {
-  background: var(--borderColor, #c21b1b); /* red left */
+  background: var(--borderColor, #c21b1b);
   color: #fff;
 }
 .about-page .ctrl-right {
-  background: #fff; /* white right */
+  background: #fff;
   color: #222;
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-/* ---------- Carousel wrapper & track ---------- */
+/* Testimonials carousel track */
 .about-page .testimonials-wrapper {
   overflow: hidden;
   width: 100%;
-  padding: 0 10px; /* مسافة padding من الجانبين */
+  padding: 0 10px;
   box-sizing: border-box;
 }
-
 .about-page .testimonial-track {
   display: flex;
   transition: transform 400ms cubic-bezier(0.22, 0.9, 0.36, 1);
   will-change: transform;
 }
-
 .about-page .testimonial-card {
-  flex: 0 0 calc(50% - 15px); /* عرض الكرت أقل شوية من النص */
+  flex: 0 0 calc(50% - 15px);
   max-width: calc(50% - 15px);
-  margin: 0 7.5px; /* مسافة بين الكروت */
+  margin: 0 7.5px;
   background: #fff;
   border: 1px solid rgba(128, 128, 128, 0.104);
   border-radius: 10px;
@@ -256,7 +270,7 @@
   box-sizing: border-box;
 }
 
-/* testimonial content */
+/* Testimonial content */
 .about-page .testimonial-text {
   color: #333;
   font-size: 14px;
@@ -266,7 +280,7 @@
   border-left: 2px solid var(--borderColor);
 }
 
-/* meta row (avatar + name) */
+/* Avatar & author meta */
 .about-page .testimonial-meta {
   display: flex;
   align-items: center;
@@ -295,7 +309,7 @@
   color: #888;
 }
 
-/* large decorative quote mark on the card (bottom-right) */
+/* Decorative quote mark */
 .about-page .quote-mark {
   position: absolute;
   width: 50px;
@@ -312,7 +326,9 @@
   object-fit: contain;
 }
 
-/* Mission Value Vision */
+/* =======================================================
+   MISSION — VISION — VALUE SECTION
+======================================================= */
 .about-page .about-mvv {
   display: flex;
   justify-content: space-between;
@@ -356,8 +372,216 @@
   color: var(--borderColor);
 }
 
+/* Divider bar between sections */
 .about-page .dvider {
   width: 100%;
   height: 130px;
   background-color: var(--iconColor);
+}
+
+/* =======================================================
+   RESPONSIVE DESIGN
+======================================================= */
+
+/* ---------- 1200px ---------- */
+@media (max-width: 1200px) {
+  .about-page .about-info {
+    gap: 3rem;
+  }
+  .about-page .about-hero h1 {
+    font-size: 2.2rem;
+  }
+  .about-page .about-hero p {
+    font-size: 0.9rem;
+    max-width: 450px;
+  }
+  .about-page .about-stats h3 {
+    font-size: 2rem;
+  }
+  .about-page .mvv-card h3 {
+    letter-spacing: 6px;
+  }
+}
+
+/* ---------- 992px ---------- */
+@media (max-width: 992px) {
+  .about-page .about-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  .about-page .about-text {
+    max-width: 100%;
+  }
+  .about-page .about-images {
+    justify-content: center;
+  }
+  .about-page .about-images .img-box img {
+    width: 230px;
+    height: 200px;
+  }
+  .about-page .about-stats {
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 30px 10px;
+  }
+  .about-page .about-stats .stat {
+    flex: 1 1 45%;
+  }
+  .about-page .about-mvv {
+    flex-wrap: wrap;
+  }
+  .about-page .mvv-card.active {
+    flex: 1;
+  }
+}
+
+/* ---------- 768px ---------- */
+@media (max-width: 768px) {
+  .about-page .hero-breadcrumb {
+    left: 3rem;
+    top: 1rem;
+    font-size: 11px;
+  }
+  .about-page .about-hero {
+    height: 320px;
+  }
+  .about-page .about-hero h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .about-page .about-hero p {
+    font-size: 0.8rem;
+    padding: 0 15px;
+  }
+  .about-page .about-images .images-2man img {
+    width: 80px;
+    height: 100px;
+  }
+  .about-page .about-images .img-box img {
+    width: 200px;
+    height: 180px;
+  }
+  .about-page .testimonials-header h3 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .about-page .testimonials-controls {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .about-page .testimonial-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .about-page .about-stats h3 {
+    font-size: 1.7rem;
+  }
+  .about-page .about-stats .title {
+    letter-spacing: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .about-page .about-mvv {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .about-page .mvv-card {
+    width: 100%;
+  }
+  .about-page .mvv-card h3 {
+    letter-spacing: 5px;
+  }
+  .about-page .dvider {
+    height: 90px;
+  }
+}
+
+/* ---------- 576px ---------- */
+@media (max-width: 576px) {
+  .about-page .hero-breadcrumb {
+    left: 1rem;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .about-page .about-hero {
+    height: 280px;
+  }
+  .about-page .about-hero h1 {
+    font-size: 1.4rem;
+  }
+  .about-page .about-hero p {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    max-width: 320px;
+  }
+  .about-page .about-info {
+    margin: 40px auto;
+    gap: 1.5rem;
+  }
+  .about-page .about-images .images-2man img {
+    width: 70px;
+    height: 90px;
+  }
+  .about-page .about-images .img-box img {
+    width: 180px;
+    height: 160px;
+  }
+  .about-page .about-stats {
+    flex-direction: column;
+    padding: 25px 0;
+  }
+  .about-page .about-stats .stat {
+    margin-bottom: 15px;
+  }
+  .about-page .testimonials-wrapper {
+    padding: 0;
+  }
+  .about-page .testimonial-card {
+    padding: 18px;
+  }
+  .about-page .testimonial-text {
+    font-size: 13px;
+  }
+  .about-page .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .about-page .mvv-card h3 {
+    font-size: 1rem;
+    letter-spacing: 3px;
+  }
+  .about-page .mvv-card p {
+    font-size: 0.8rem;
+  }
+  .about-page .dvider {
+    height: 70px;
+  }
+}
+
+/* ---------- 400px ---------- */
+@media (max-width: 400px) {
+  .about-page .about-hero h1 {
+    font-size: 1.2rem;
+  }
+  .about-page .about-hero p {
+    font-size: 0.7rem;
+  }
+  .about-page .about-images .img-box img {
+    width: 150px;
+    height: 130px;
+  }
+  .about-page .testimonials-header h3 {
+    font-size: 1rem;
+  }
+  .about-page .testimonial-text {
+    font-size: 12px;
+  }
+  .about-page .meta-text .meta-name {
+    font-size: 12px;
+  }
+  .about-page .meta-text .meta-role {
+    font-size: 11px;
+  }
 }

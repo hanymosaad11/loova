@@ -12,8 +12,8 @@ const Error419 = () => {
             <img src="/img/eys2.png" alt="Crying eyes" />
           </div>
 
-          {/* صورة 404 */}
-          <div className="error-number 419-Error">
+          {/* صورة 419 */}
+          <div className="error-number error-419">
             <img src="/img/419.png" alt="419 Error" />
           </div>
  

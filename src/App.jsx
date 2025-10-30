@@ -28,7 +28,17 @@ import ProductDetails from "./Components/23-ProductDetails/ProductDetails";
 import Login from "./Components/22-Signup/Login";
 import ProductPage from "./Components/24-ProductPage/ProductPage";
 import ForgetPassword1 from "./Components/26-ForgetPassword/ForgetPassword1";
-import ForgetPassword2 from './Components/26-ForgetPassword/ForgetPassword2';
+import ForgetPassword2 from "./Components/26-ForgetPassword/ForgetPassword2";
+import ForgetPassword3 from "./Components/26-ForgetPassword/ForgetPassword3";
+import ForgetPassword4 from "./Components/26-ForgetPassword/ForgetPassword4";
+import CartPopup from "./Components/27-CartPopup/CartPopup";
+import SizeChart from "./Components/28-SizeChart/SizeChart";
+import PerfectSizePopup from "./Components/29-PerfectSizePopup/PerfectSizePopup";
+import ProductSelector from "./Components/30-ProductSelector/ProductSelector";
+import MegaMenu from "./Components/0-header/MegaMenu";
+import SizeRecommendation from "./Components/SizeRecommendation/SizeRecommendation"
+import SpinWheel from "./Components/SpinWheel/SpinWheel";
+import SubscriptionModal from "./Components/SubscriptionModal/SubscriptionModal";
 
 // الصفحات اللي مش عايز يظهر فيها الهيدر
 const hideHeaderPaths = ["/signup", "/login"];
@@ -52,8 +62,8 @@ export default function App() {
             }
           />
           <Route path="/products" element={<Products />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/product-page" element={<Categories />} />
+          {/* <Route path="/profile" element={<Profile />} />   محذوفه */}
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />
@@ -76,6 +86,16 @@ export default function App() {
           <Route path="/productpage" element={<ProductPage />} />
           <Route path="/forgetpassword1" element={<ForgetPassword1 />} />
           <Route path="/forgetpassword2" element={<ForgetPassword2 />} />
+          <Route path="/forgetpassword3" element={<ForgetPassword3 />} />
+          <Route path="/forgetpassword4" element={<ForgetPassword4 />} />
+          <Route path="/cartpopup" element={<CartPopup />} />
+          <Route path="/sizechart" element={<SizeChart />} />
+          <Route path="/perfectsizepopup" element={<PerfectSizePopup />} />
+          <Route path="/productselector" element={<ProductSelector />} />
+          <Route path="/MegaMenu" element={<MegaMenu />} />
+          <Route path="/sizerecommendation" element={<SizeRecommendation />} />
+          <Route path="/SpinWheel" element={<SpinWheel/>} />
+          <Route path="/subscriptionmodal" element={<SubscriptionModal/>} />
         </Routes>
       </Router>
     </>

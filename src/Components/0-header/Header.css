@@ -1,7 +1,7 @@
 /* =========================
    Top Banner
 ========================= */
-.header-top-banner {
+.header .header-top-banner {
   width: 100%;
   background-color: var(--btnColor);
   color: var(--subtitle);
@@ -9,7 +9,7 @@
   position: relative;
 }
 
-.header-scroll-text {
+.header .header-scroll-text {
   display: flex;
   gap: 2.3rem;
   padding: 3px 0;
@@ -21,7 +21,7 @@
   animation: header-scrollLoop 10s linear infinite;
 }
 
-.header-scroll-text span {
+.header .header-scroll-text span {
   flex-shrink: 0;
   margin: 0 2rem;
 }
@@ -39,63 +39,79 @@
 /* =========================
    Navbar
 ========================= */
-.header-navbar {
+.header .header-navbar {
   background: var(--dark);
   color: var(--subtitle);
+  position: relative;
+  overflow: visible !important; /* Ensure mega menu is visible */
+  z-index: 50;
 }
 
-.header-navbar-inner {
+.header .header-navbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 0;
+  overflow: visible !important;
 }
 
 /* Logo */
-.header-logo {
+.header .header-logo {
   width: 60px;
 }
-.header-logo img {
+.header .header-logo img {
   width: 100%;
 }
 
 /* Navigation Links */
-.header-nav-links {
+.header .header-nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
   list-style: none;
+  position: relative;
+  z-index: 55;
+  margin: 0;
+  padding: 0;
 }
-.header-nav-links a {
+
+.header .header-nav-links a {
   color: var(--subtitle);
   text-decoration: none;
   font-size: 0.9rem;
   text-transform: uppercase;
-  transition: all 0.4s;
+  transition: all 0.3s;
   border-bottom: 1px solid transparent;
 }
-.header-nav-links a:hover {
+
+.header .header-nav-links a:hover {
   border-bottom: 1px solid var(--borderColor);
 }
 
 /* Right Navbar Icons */
-.header-navbar-left {
+.header .header-navbar-left {
   display: flex;
   align-items: center;
   color: var(--subtitle);
 }
-.header-navbar-left .header-nav-icon {
+
+.header .header-navbar-left .header-nav-icon {
   color: var(--subtitle);
   font-size: 0.9rem;
   cursor: pointer;
   transition: all 0.3s;
 }
-.header-navbar-left .header-nav-icon:hover {
+
+.header .header-navbar-left .header-nav-icon:hover {
   color: var(--borderColor);
 }
-.header-menu-btn {
+
+/* Menu Button (Mobile) */
+.header .header-menu-btn {
   display: none;
+  background: none;
+  border: none;
 }
 
 /* =========================
@@ -103,11 +119,124 @@
 ========================= */
 @media (max-width: 992px) {
   .header-nav-links {
-    display: none; /* إخفاء اللينكات على الموبايل */
+    display: none;
   }
+
   .header-menu-btn {
     display: block;
-    background: none;
-    border: none;
   }
+  .header-navbar-inner {
+    padding: 14px 15px;
+  }
+}
+
+/* =========================
+   Mobile Full Header Modal
+========================= */
+.header .mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.98);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 9999;
+  overflow-y: auto;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.header .mobile-menu {
+  background: #fff;
+  width: 100%;
+  min-height: 100vh;
+  color: var(--dark);
+  animation: slideDown 0.4s ease forwards;
+  position: relative;
+  padding: 60px 25px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Close Button */
+.header .close-btn {
+  background: none;
+  border: none;
+  color: var(--dark);
+  font-size: 1.8rem;
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  cursor: pointer;
+}
+
+/* Logo */
+.header .mobile-menu .header-logo {
+  width: 90px;
+  margin-bottom: 30px;
+}
+
+/* Links */
+.header .mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 35px;
+  list-style: none;
+}
+
+.header .mobile-nav-links a {
+  color: var(--dark);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header .mobile-nav-links a:hover {
+  color: var(--btnColor);
+}
+
+/* Icons & Language */
+.header .mobile-menu .header-navbar-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  color: var(--dark);
+}
+
+.header .mobile-menu .header-nav-icon {
+  color: var(--dark);
+  transition: color 0.3s ease;
+}
+
+.header .mobile-menu .header-nav-icon:hover {
+  color: var(--btnColor);
+}
+
+/* Force MUI icons to be dark */
+.header .mobile-menu .MuiSvgIcon-root,
+.header .mobile-menu .MuiTypography-root {
+  color: var(--dark) !important;
 }

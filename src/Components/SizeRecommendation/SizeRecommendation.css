@@ -1,0 +1,169 @@
+.sr-container {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.sr-container .sr-close {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  color: #ff9800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: none;
+  outline: none;
+}
+
+/* تأثير عند المرور */
+.sr-container .sr-close:hover {
+  background: #ff9800;
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sr-container .sr-title {
+  color: #ffa500;
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.sr-container .sr-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.sr-container .sr-field label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.sr-container .sr-input-wrapper {
+  position: relative;
+  border: 1.5px solid #ffcc80;
+  border-radius: 10px;
+  padding: 14px 45px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sr-container .sr-input-wrapper.active {
+  border-color: #ffa500;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.1);
+}
+
+.sr-container .sr-icon-left {
+  position: absolute;
+  left: 15px;
+  color: #999;
+  font-size: 18px;
+}
+
+.sr-container .sr-value {
+  font-size: 14px;
+}
+.sr-container .sr-value.filled {
+  color: #333;
+}
+
+.sr-container .sr-unit {
+  position: absolute;
+  right: 55px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sr-container .sr-arrow {
+  position: absolute;
+  right: 18px;
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+.sr-container .sr-arrow.open {
+  transform: rotate(180deg);
+}
+
+.sr-container .sr-dropdown {
+  margin-top: 8px;
+  border: 1.5px solid #ffcc80;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  max-height: 180px;
+  overflow-y: auto;
+  animation: fadeIn 0.25s ease;
+}
+
+.sr-container .sr-option {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sr-container .sr-option:hover {
+  background: #fff3e0;
+  color: #ffa500;
+}
+.sr-container .sr-option.selected {
+  background: #ffe0b2;
+  color: #ffa500;
+  font-weight: 600;
+}
+
+.sr-container .sr-btn {
+  display: block; /* يخليه ياخد صف لوحده */
+  width: 200px;
+  margin: 10px auto 0;
+  background: #ffa500;
+  color: #fff;
+  border: none;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.sr-container .sr-btn:hover {
+  background: #f57c00;
+  box-shadow: 0 5px 20px rgba(255, 165, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

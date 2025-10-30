@@ -94,9 +94,9 @@
   align-items: flex-start;
   border-radius: 10px;
   padding: 0;
-  margin:  0;
+  margin: 0;
 }
-.blog-single-section .head-author{
+.blog-single-section .head-author {
   display: flex;
   align-items: center;
   gap: 2px;
@@ -210,6 +210,14 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .blog-single-section .breadcrumb {
+    position: absolute;
+    top: 1.6rem;
+    left: 5rem;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+  }
   .blog-single-section .related-card {
     width: 48%;
     margin-right: 4%;
@@ -227,6 +235,14 @@
   }
 }
 @media (max-width: 480px) {
+    .blog-single-section .breadcrumb {
+    position: absolute;
+    top: 1.6rem;
+    left: 2rem;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+  }
   .blog-single-section .related-card {
     width: 100%;
     margin-right: 0;

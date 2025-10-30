@@ -26,7 +26,7 @@ export default function Categories() {
             Home
           </Link>
           <span className="breadcrumb-separator">
-            <ArrowForwardIosIcon fontSize="12px" />
+           &gt;{" "}
           </span>
           <span className="breadcrumb-active">CATEGORIES</span>
         </nav>

@@ -243,378 +243,386 @@ const ProductPage = () => {
   // 🖥️ RETURN JSX
   // ========================================
   return (
-<div>
-    <div className="product-page">
-      {/* ---------------- Breadcrumb ---------------- */}
-      <div className="breadcrumb">
-        <Link to="/" className="bc-home">
-          HOME
-        </Link>
-        &gt;
-        <Link to="/categories" className="bc-home">
-          categories
-        </Link>
-        &gt;
-        <span className="bc-current">jackets&coats</span>
-      </div>
-
-      {/* ================= PRODUCT MAIN SECTION ================= */}
-      <div className="product-main">
-        {/* ---------------- LEFT SIDE ---------------- */}
-        <div className="pd-left">
-          {/* Thumbnail images & video */}
-          <div className="pd-thumbs">
-            {product.media.map((item, i) => (
-              <button
-                key={i}
-                className={`pd-thumb ${
-                  mainMedia.src === item.src ? "active" : ""
-                }`}
-                onClick={() => setMainMedia(item)}
-              >
-                {item.type === "video" ? (
-                  <div className="video-thumb">
-                    <img
-                      src={item.src}
-                      alt={`thumb-${i}`}
-                      className="video-placeholder"
-                    />
-                    <div className="play-icon">▶</div>
-                  </div>
-                ) : (
-                  <img src={item.src} alt={`thumb-${i}`} />
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Main displayed media */}
-          <div className="pd-main-image">
-            {mainMedia.type === "video" ? (
-              <video
-                src={mainMedia.src}
-                controls
-                autoPlay
-                muted
-                className="main-media"
-              ></video>
-            ) : (
-              <img
-                src={mainMedia.src}
-                alt="main product"
-                className="main-media"
-              />
-            )}
-          </div>
+    <div>
+      <div className="product-page">
+        {/* ---------------- Breadcrumb ---------------- */}
+        <div className="breadcrumb">
+          <Link to="/" className="bc-home">
+            HOME
+          </Link>
+          &gt;
+          <Link to="/categories" className="bc-home">
+            categories
+          </Link>
+          &gt;
+          <span className="bc-current">jackets&coats</span>
         </div>
 
-        {/* ---------------- RIGHT SIDE ---------------- */}
-        <div className="pd-right">
-          {/* Product Title & Description */}
-          <h1 className="pd-title">{product.title}</h1>
-          <p className="pd-desc">{product.desc}</p>
-
-          {/* Rating & Compare */}
-          <div className="pd-rating">
-            <div className="stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <svg key={i} viewBox="0 0 24 24" className="star">
-                  <path d="M12 .587l3.668 7.431L23.6 9.75l-5.7 5.556L19.6 24 12 19.897 4.4 24l1.7-8.694L0.4 9.75l7.932-1.732z" />
-                </svg>
-              ))}
-            </div>
-            <a className="compare">ADD TO COMPARE</a>
-          </div>
-
-          {/* Price & Discount */}
-          <div className="pd-price">
-            <div className="price-big">
-              {product.price}
-              {product.currency}
-            </div>
-            <div className="price-old">
-              {product.compareAt}
-              {product.currency}
-            </div>
-            <div className="discount">{product.discount}% OFF</div>
-          </div>
-
-          {/* Select Color */}
-          <div className="pd-section">
-            <div className="flex" style={{ gap: "3rem" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  flexDirection: "column",
-                }}
-              >
-                <div className="pd-label">SELECT COLOR</div>
-                <div className="color-list">
-                  {product.colors.map((c) => (
-                    <button
-                      key={c.id}
-                      className={`color-dot ${
-                        selectedColor === c.id ? "selected" : ""
-                      }`}
-                      style={{ background: c.hex }}
-                      onClick={() => setSelectedColor(c.id)}
-                    ></button>
-                  ))}
-                </div>{" "}
-              </div>
-              <div className="box">
-                <h6
-                  className="flex"
-                  style={{ gap: "4px", justifyContent: "center" }}
-                >
-                  <img style={{ width: "10px" }} src="/img/alarm-icon 1.svg" />{" "}
-                  HURRY UP SALE ENDS IN :
-                </h6>
-                <p>11 DAYS : 15 HOURS : 5 MIN :36 SECONDS</p>
-              </div>{" "}
-            </div>
-          </div>
-
-          {/* Choose Size */}
-          <div className="pd-section">
-            <div className="pd-label">CHOOSE SIZE</div>
-            <div className="size-list">
-              {product.sizes.map((s) => (
+        {/* ================= PRODUCT MAIN SECTION ================= */}
+        <div className="product-main">
+          {/* ---------------- LEFT SIDE ---------------- */}
+          <div className="pd-left">
+            {/* Thumbnail images & video */}
+            <div className="pd-thumbs">
+              {product.media.map((item, i) => (
                 <button
-                  key={s}
-                  className={`size-item ${selectedSize === s ? "active" : ""}`}
-                  onClick={() => setSelectedSize(s)}
+                  key={i}
+                  className={`pd-thumb ${
+                    mainMedia.src === item.src ? "active" : ""
+                  }`}
+                  onClick={() => setMainMedia(item)}
                 >
-                  {s}
+                  {item.type === "video" ? (
+                    <div className="video-thumb">
+                      <img
+                        src={item.src}
+                        alt={`thumb-${i}`}
+                        className="video-placeholder"
+                      />
+                      <div className="play-icon">▶</div>
+                    </div>
+                  ) : (
+                    <img src={item.src} alt={`thumb-${i}`} />
+                  )}
                 </button>
               ))}
-              <button className="size-reco">SizeRecommendation</button>
-              <a className="size-guide">SIZE GUIDE</a>
             </div>
-          </div>
 
-          {/* CTA Buttons */}
-          <div
-            className="cta-row flex"
-            style={{ justifyContent: "space-between" }}
-          >
-            <div className="flex">
-              <button
-                className={`add-btn ${product.stock <= 0 ? "" : "disabled"}`}
-                onClick={handleAddToCart}
-                disabled={product.stock <= 0}
-              >
-                ADD TO CART
-              </button>
-            </div>
-            <button className="fav">
-              <svg viewBox="0 0 24 24" className="heart">
-                <path d="M12 21s-7-4.35-9-7.04C1.24 11.9 2 7.5 6 5.5 8.08 4.5 10.5 5.1 12 7c1.5-1.9 3.92-2.5 6-1.5 4 2 4.76 6.4 3 8.46C19 16.65 12 21 12 21z" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Note Section */}
-          <div className="note-box">
-            <div className="note-title">NOTE:</div>
-            <div className="note-body">EVERY ONE CAN BUY 2 ONLY</div>
-          </div>
-        </div>
-      </div>
-
-      {/* ================= BUNDLE OFFERS ================= */}
-      <section className="bundle-section" aria-label="Special bundle offers">
-        <div className="bundle-inner">
-          <h2 className="bundle-title">SPECIAL BUNDLE OFFERS</h2>
-
-          {/* grid of bundle cards (3 columns) */}
-          <div className="bundle-grid">
-            {visibleBundles.map((b, idx) => (
-              <article
-                key={b.id}
-                className={`bundle-card ${idx === 1 ? "bundle-active" : ""}`}
-                aria-labelledby={`bundle-${b.id}-title`}
-              >
-                {/* orange header strip */}
-                <div className="bundle-strip">
-                  <span id={`bundle-${b.id}-title`} className="strip-text">
-                    {b.title}
-                  </span>
-                </div>
-
-                {/* content area */}
-                <div className="bundle-body">
-                  <p className="bundle-sub">GET THIS BUNDLE NOW</p>
-                  <p className="bundle-deal">{b.offer}</p>
-
-                  {/* images + plus icon (centered) */}
-                  <div className="bundle-media">
-                    <img
-                      src={b.img1}
-                      alt={`${b.title} item 1`}
-                      className="media-img left"
-                    />
-                    <div className="plus-oval">+</div>
-                    <img
-                      src={b.img2}
-                      alt={`${b.title} item 2`}
-                      className="media-img right"
-                    />
-                  </div>
-
-                  <button className="btn-add">ADD TO CART</button>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* SEE MORE button aligned to the right with circle chevron */}
-          <div className="see-more-row">
-            <button
-              className="see-more"
-              onClick={toggleShow}
-              aria-expanded={isExpanded}
-            >
-              <span className="see-text">
-                {isExpanded ? "SEE LESS" : "SEE MORE"}
-              </span>
-              <span className="see-circle" aria-hidden="true">
-                <KeyboardArrowDownIcon />
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PRODUCT DETAILS ================= */}
-      {<ProductInfoSection />}
-
-      {/* ================= REVIEWS ================= */}
-      {/* Testimonials */}
-      <section className="about-testimonials container">
-        {/* TESTIMONIALS HEADER + arrows */}
-        <div className="testimonials-header">
-          <h3 style={{ fontSize: "25px" }}>REVIEWS</h3>
-
-          <div className="testimonials-controls">
-            <button
-              className="ctrl ctrl-left"
-              onClick={prev}
-              aria-label="Previous testimonials"
-              disabled={currentIndex === 0}
-            >
-              <KeyboardBackspaceOutlinedIcon fontSize="small" />
-            </button>
-            <button
-              className="ctrl ctrl-right"
-              onClick={next}
-              aria-label="Next testimonials"
-              disabled={currentIndex >= maxIndex}
-            >
-              <EastOutlinedIcon fontSize="small" />
-            </button>
-          </div>
-        </div>
-
-        {/* TESTIMONIALS CAROUSEL */}
-        <div className="testimonials-wrapper" ref={wrapperRef}>
-          <div
-            className="testimonial-track"
-            style={{
-              transform: `translateX(${translateX}px)`,
-              // provide slidesToShow variable for card width calc
-              ["--slidesToShow"]: slidesToShow,
-            }}
-          >
-            {testimonials.map((t) => (
-              <article
-                key={t.id}
-                className="testimonial-card"
-                aria-label={`Review by ${t.name}`}
-              >
-                <p className="testimonial-text">“{t.text}”</p>
-
-                <div className="testimonial-meta">
-                  <div className="avatar">
-                    <img src={t.avatar} alt={t.name} />
-                  </div>
-                  <div className="meta-text">
-                    <strong className="meta-name">{t.name}</strong>
-                    <span className="meta-role">{t.role}</span>
-                  </div>
-                </div>
-
-                {/* subtle large quotes mark at bottom-right */}
-                <div className="quote-mark">
-                  <img src="/img/Group.svg" />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= RELATED PRODUCTS ================= */}
-      <div
-        style={{
-          backgroundColor: "#9F1915",
-          padding: "10px 0",
-          width: "100vw",
-          marginLeft: "calc(-50vw + 50%)",
-        }}
-      >
-        <BestSeller
-          title="You might also like"
-          titleStyle={{
-            color: "#fff",
-            fontSize: "28px",
-            letterSpacing: "2px",
-            textAlign: "center",
-            fontWeight: "700",
-            textTransform: "uppercase",
-          }}
-        />
-      </div>
-
-      {/* ================= FAQ SECTION ================= */}
-      <div className="faq">
-        {/* ================= FAQ List ================= */}
-        <div className="faq-list">
-          {(showAll ? faqData : faqData.slice(0, 5)).map((item, index) => (
-            <div
-              className={`faq-item ${activeIndex === index ? "active" : ""}`}
-              key={item.id}
-              onClick={() => toggleFaq(index)}
-            >
-              <div className="faq-question">
-                <span
-                  className={`faq-icon ${
-                    activeIndex === index ? "minus" : "plus"
-                  }`}
-                >
-                  {activeIndex === index ? "−" : "+"}
-                </span>
-                <span>{item.question}</span>
-              </div>
-              {activeIndex === index && (
-                <div className="faq-answer">
-                  <p>{item.answer}</p>
-                </div>
+            {/* Main displayed media */}
+            <div className="pd-main-image">
+              {mainMedia.type === "video" ? (
+                <video
+                  src={mainMedia.src}
+                  controls
+                  autoPlay
+                  muted
+                  className="main-media"
+                ></video>
+              ) : (
+                <img
+                  src={mainMedia.src}
+                  alt="main product"
+                  className="main-media"
+                />
               )}
             </div>
-          ))}
+          </div>
+
+          {/* ---------------- RIGHT SIDE ---------------- */}
+          <div className="pd-right">
+            {/* Product Title & Description */}
+            <h1 className="pd-title">{product.title}</h1>
+            <p className="pd-desc">{product.desc}</p>
+
+            {/* Rating & Compare */}
+            <div className="pd-rating">
+              <div className="stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg key={i} viewBox="0 0 24 24" className="star">
+                    <path d="M12 .587l3.668 7.431L23.6 9.75l-5.7 5.556L19.6 24 12 19.897 4.4 24l1.7-8.694L0.4 9.75l7.932-1.732z" />
+                  </svg>
+                ))}
+              </div>
+              <a className="compare">ADD TO COMPARE</a>
+            </div>
+
+            {/* Price & Discount */}
+            <div className="pd-price">
+              <div className="price-big">
+                {product.price}
+                {product.currency}
+              </div>
+              <div className="price-old">
+                {product.compareAt}
+                {product.currency}
+              </div>
+              <div className="discount">{product.discount}% OFF</div>
+            </div>
+
+            {/* Select Color */}
+            <div className="pd-section">
+              <div className="flex" style={{ gap: "3rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    flexDirection: "column",
+                  }}
+                >
+                  <div className="pd-label">SELECT COLOR</div>
+                  <div className="color-list">
+                    {product.colors.map((c) => (
+                      <button
+                        key={c.id}
+                        className={`color-dot ${
+                          selectedColor === c.id ? "selected" : ""
+                        }`}
+                        style={{ background: c.hex }}
+                        onClick={() => setSelectedColor(c.id)}
+                      ></button>
+                    ))}
+                  </div>{" "}
+                </div>
+                <div className="box">
+                  <h6
+                    className="flex"
+                    style={{ gap: "4px", justifyContent: "center" }}
+                  >
+                    <img
+                      style={{ width: "10px" }}
+                      src="/img/alarm-icon 1.svg"
+                    />{" "}
+                    HURRY UP SALE ENDS IN :
+                  </h6>
+                  <p>11 DAYS : 15 HOURS : 5 MIN :36 SECONDS</p>
+                </div>{" "}
+              </div>
+            </div>
+
+            {/* Choose Size */}
+            <div className="pd-section">
+              <div className="pd-label">CHOOSE SIZE</div>
+              <div className="size-list">
+                {product.sizes.map((s) => (
+                  <button
+                    key={s}
+                    className={`size-item ${
+                      selectedSize === s ? "active" : ""
+                    }`}
+                    onClick={() => setSelectedSize(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
+                <button className="size-reco">SizeRecommendation</button>
+                <a className="size-guide">SIZE GUIDE</a>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div
+              className="cta-row flex"
+              style={{ justifyContent: "space-between" }}
+            >
+              <div className="flex">
+                <button
+                  className={`add-btn ${product.stock <= 0 ? "" : "disabled"}`}
+                  onClick={handleAddToCart}
+                  disabled={product.stock <= 0}
+                >
+                  ADD TO CART
+                </button>
+              </div>
+              <button className="fav">
+                <svg viewBox="0 0 24 24" className="heart">
+                  <path d="M12 21s-7-4.35-9-7.04C1.24 11.9 2 7.5 6 5.5 8.08 4.5 10.5 5.1 12 7c1.5-1.9 3.92-2.5 6-1.5 4 2 4.76 6.4 3 8.46C19 16.65 12 21 12 21z" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Note Section */}
+            <div className="note-box">
+              <div className="note-title">NOTE:</div>
+              <div className="note-body">EVERY ONE CAN BUY 2 ONLY</div>
+            </div>
+          </div>
         </div>
 
-        {/* ================= Load More Button ================= */}
-        <div className="load-more">
-          <button onClick={toggleShowAll}>
-            {showAll ? "LESS MORE" : "LOAD MORE"}
-          </button>
+        {/* ================= BUNDLE OFFERS ================= */}
+        <section className="bundle-section" aria-label="Special bundle offers">
+          <div className="bundle-inner">
+            <h2 className="bundle-title">SPECIAL BUNDLE OFFERS</h2>
+
+            {/* grid of bundle cards (3 columns) */}
+            <div className="bundle-grid">
+              {visibleBundles.map((b, idx) => (
+                <article
+                  key={b.id}
+                  className={`bundle-card ${idx === 1 ? "bundle-active" : ""}`}
+                  aria-labelledby={`bundle-${b.id}-title`}
+                >
+                  {/* orange header strip */}
+                  <div className="bundle-strip">
+                    <span id={`bundle-${b.id}-title`} className="strip-text">
+                      {b.title}
+                    </span>
+                  </div>
+
+                  {/* content area */}
+                  <div className="bundle-body">
+                    <p className="bundle-sub">GET THIS BUNDLE NOW</p>
+                    <p className="bundle-deal">{b.offer}</p>
+
+                    {/* images + plus icon (centered) */}
+                    <div className="bundle-media">
+                      <img
+                        src={b.img1}
+                        alt={`${b.title} item 1`}
+                        className="media-img left"
+                      />
+                      <div className="plus-oval">+</div>
+                      <img
+                        src={b.img2}
+                        alt={`${b.title} item 2`}
+                        className="media-img right"
+                      />
+                    </div>
+
+                    <button className="btn-add">ADD TO CART</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* SEE MORE button aligned to the right with circle chevron */}
+            <div className="see-more-row">
+              <button
+                className="see-more"
+                onClick={toggleShow}
+                aria-expanded={isExpanded}
+              >
+                <span className="see-text">
+                  {isExpanded ? "SEE LESS" : "SEE MORE"}
+                </span>
+                <span className="see-circle" aria-hidden="true">
+                  <KeyboardArrowDownIcon />
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PRODUCT DETAILS ================= */}
+        {<ProductInfoSection />}
+
+        {/* ================= REVIEWS ================= */}
+        {/* ===============================
+          TESTIMONIALS SECTION
+      =============================== */}
+        <section className="about-testimonials container">
+          {/* Header with arrows */}
+          <div className="testimonials-header">
+            <h3>REVIEWS</h3>
+
+            {/* Navigation buttons */}
+            <div className="testimonials-controls">
+              <button
+                className="ctrl ctrl-left"
+                onClick={prev}
+                aria-label="Previous testimonials"
+                disabled={currentIndex === 0}
+              >
+                <KeyboardBackspaceOutlinedIcon fontSize="small" />
+              </button>
+              <button
+                className="ctrl ctrl-right"
+                onClick={next}
+                aria-label="Next testimonials"
+                disabled={currentIndex >= maxIndex}
+              >
+                <EastOutlinedIcon fontSize="small" />
+              </button>
+            </div>
+          </div>
+
+          {/* Testimonials Carousel */}
+          <div className="testimonials-wrapper" ref={wrapperRef}>
+            <div
+              className="testimonial-track"
+              style={{
+                transform: `translateX(${translateX}px)`,
+                ["--slidesToShow"]: slidesToShow,
+              }}
+            >
+              {testimonials.map((t) => (
+                <article
+                  key={t.id}
+                  className="testimonial-card"
+                  aria-label={`Review by ${t.name}`}
+                >
+                  <p className="testimonial-text">“{t.text}”</p>
+
+                  <div className="testimonial-meta">
+                    <div className="avatar">
+                      <img src={t.avatar} alt={t.name} />
+                    </div>
+                    <div className="meta-text">
+                      <strong className="meta-name">{t.name}</strong>
+                      <span className="meta-role">{t.role}</span>
+                    </div>
+                  </div>
+
+                  {/* Decorative quote mark */}
+                  <div className="quote-mark">
+                    <img src="/img/Group.svg" alt="quote" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= RELATED PRODUCTS ================= */}
+        <div
+          style={{
+            backgroundColor: "#9F1915",
+            padding: "10px 0",
+            width: "100vw",
+            marginLeft: "calc(-50vw + 50%)",
+          }}
+        >
+          <BestSeller
+            title="You might also like"
+            titleStyle={{
+              color: "#fff",
+              fontSize: "28px",
+              letterSpacing: "2px",
+              textAlign: "center",
+              fontWeight: "700",
+              textTransform: "uppercase",
+            }}
+          />
+        </div>
+
+        {/* ================= FAQ SECTION ================= */}
+        <div className="faq">
+          {/* ================= FAQ List ================= */}
+          <div className="faq-list">
+            {(showAll ? faqData : faqData.slice(0, 5)).map((item, index) => (
+              <div
+                className={`faq-item ${activeIndex === index ? "active" : ""}`}
+                key={item.id}
+                onClick={() => toggleFaq(index)}
+              >
+                <div className="faq-question">
+                  <span
+                    className={`faq-icon ${
+                      activeIndex === index ? "minus" : "plus"
+                    }`}
+                  >
+                    {activeIndex === index ? "−" : "+"}
+                  </span>
+                  <span>{item.question}</span>
+                </div>
+                {activeIndex === index && (
+                  <div className="faq-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* ================= Load More Button ================= */}
+          <div className="load-more">
+            <button onClick={toggleShowAll}>
+              {showAll ? "LESS MORE" : "LOAD MORE"}
+            </button>
+          </div>
         </div>
       </div>
+      <FooterSection />
     </div>
-    <FooterSection /></div>
   );
 };
 

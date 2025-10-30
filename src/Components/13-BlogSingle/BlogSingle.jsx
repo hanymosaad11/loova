@@ -67,13 +67,13 @@ export default function BlogSingle() {
           </Link>
           <span className="sep">
             {" "}
-            <ArrowForwardIosIcon fontSize="6px" />
+            &gt;{" "}
           </span>
           <Link to="/blog" className="bc-link">
             BLOG
           </Link>
           <span className="sep">
-            <ArrowForwardIosIcon fontSize="6px" />
+            &gt;{" "}
           </span>
           <span className="current">FASHION TRENDS</span>
         </nav>

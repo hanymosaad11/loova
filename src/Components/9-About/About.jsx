@@ -1,12 +1,20 @@
+// ===============================
+// About.jsx — About Page Component
+// ===============================
+
 import React, { useEffect, useRef, useState } from "react";
 import "./About.css";
 import { Link } from "react-router-dom";
 
+// ===== MUI ICONS =====
 import EastOutlinedIcon from "@mui/icons-material/EastOutlined";
 import KeyboardBackspaceOutlinedIcon from "@mui/icons-material/KeyboardBackspaceOutlined";
-import FooterSection from "./../5-FooterSection/FooterSection";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 
+// ===== FOOTER SECTION =====
+import FooterSection from "../5-FooterSection/FooterSection";
+
+// ===== TESTIMONIALS DATA =====
 const testimonials = [
   {
     id: 1,
@@ -38,59 +46,70 @@ const testimonials = [
   },
 ];
 
+// ===============================
+// Main About Component
+// ===============================
 export default function About() {
-  // carousel state
+  // ======== Carousel State ========
   const [slidesToShow, setSlidesToShow] = useState(
     window.innerWidth < 600 ? 1 : 2
   );
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // wrapper ref used to compute pixel translation
+  // Ref for carousel wrapper (to calculate width for translation)
   const wrapperRef = useRef(null);
   const [translateX, setTranslateX] = useState(0);
 
-  // update slidesToShow on resize
+  // ======== Handle window resize ========
   useEffect(() => {
     const onResize = () => {
       const newShow = window.innerWidth < 600 ? 1 : 2;
       setSlidesToShow(newShow);
-      // clamp index if needed
+
+      // Prevent going out of bounds when resizing
       setCurrentIndex((idx) =>
         Math.min(idx, Math.max(0, testimonials.length - newShow))
       );
     };
+
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // compute translateX (pixels) when currentIndex or slidesToShow change
+  // ======== Compute translateX when index or slides change ========
   useEffect(() => {
     if (!wrapperRef.current) return;
     const wrapperWidth = wrapperRef.current.offsetWidth;
     const cardWidth = wrapperWidth / slidesToShow;
     setTranslateX(-currentIndex * cardWidth);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, slidesToShow]);
 
+  // ======== Navigation Handlers ========
   const maxIndex = Math.max(0, testimonials.length - slidesToShow);
-
   const prev = () => setCurrentIndex((i) => Math.max(0, i - 1));
   const next = () => setCurrentIndex((i) => Math.min(maxIndex, i + 1));
 
+  // ===============================
+  // Render Page
+  // ===============================
   return (
     <div className="about-page">
-      {/* Hero Section */}
+      {/* ===============================
+          HERO SECTION
+      =============================== */}
       <section className="about-hero">
-        {/* breadcrumb placed top-left (absolutely positioned) */}
+        {/* Breadcrumb Navigation */}
         <nav className="hero-breadcrumb" aria-label="Breadcrumb">
           <Link to="/" className="bc-home">
             HOME
           </Link>
           <span className="bc-sep">
-            <ArrowForwardIosIcon fontSize="12px" />
+            &gt;{" "}
           </span>
           <span className="bc-current">ABOUT US</span>
         </nav>
+
+        {/* Hero Title & Description */}
         <h1>GET TO KNOW WHO WE ARE</h1>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
@@ -100,9 +119,12 @@ export default function About() {
         </p>
       </section>
 
-      {/* About Info */}
+      {/* ===============================
+          ABOUT INFO SECTION
+      =============================== */}
       <section className="about-info container">
-        <div className="about-text ">
+        {/* Text Column */}
+        <div className="about-text">
           <h2>
             Learn About Us And What
             <br /> Sets Us Apart
@@ -115,6 +137,8 @@ export default function About() {
             consectetur elit, quis pulvina.
           </p>
         </div>
+
+        {/* Images Column */}
         <div className="about-images">
           <div className="images-2man">
             <img src="/img/imgabout1.png" alt="team" />
@@ -126,27 +150,31 @@ export default function About() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* ===============================
+          STATS SECTION
+      =============================== */}
       <section className="about-stats">
         <div className="stat">
           <div className="icon">
-            <img src="/img/Frame.svg" />
+            <img src="/img/Frame.svg" alt="icon" />
           </div>
           <h3>+200</h3>
           <p className="title">Happy Customers</p>
           <p className="sup-title">Our community keeps growing.</p>
         </div>
+
         <div className="stat">
           <div className="icon">
-            <img src="/img/Frame (1).svg" />
+            <img src="/img/Frame (1).svg" alt="icon" />
           </div>
           <h3>+200</h3>
           <p className="title">Products</p>
           <p className="sup-title">A wide variety across all categories.</p>
         </div>
+
         <div className="stat">
           <div className="icon">
-            <img src="/img/Frame (2).svg" />
+            <img src="/img/Frame (2).svg" alt="icon" />
           </div>
           <h3>+25</h3>
           <p className="title">Countries</p>
@@ -154,12 +182,15 @@ export default function About() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* ===============================
+          TESTIMONIALS SECTION
+      =============================== */}
       <section className="about-testimonials container">
-        {/* TESTIMONIALS HEADER + arrows */}
+        {/* Header with arrows */}
         <div className="testimonials-header">
           <h3>WHAT CLIENTS SAYS ABOUT US</h3>
 
+          {/* Navigation buttons */}
           <div className="testimonials-controls">
             <button
               className="ctrl ctrl-left"
@@ -180,13 +211,12 @@ export default function About() {
           </div>
         </div>
 
-        {/* TESTIMONIALS CAROUSEL */}
+        {/* Testimonials Carousel */}
         <div className="testimonials-wrapper" ref={wrapperRef}>
           <div
             className="testimonial-track"
             style={{
               transform: `translateX(${translateX}px)`,
-              // provide slidesToShow variable for card width calc
               ["--slidesToShow"]: slidesToShow,
             }}
           >
@@ -208,9 +238,9 @@ export default function About() {
                   </div>
                 </div>
 
-                {/* subtle large quotes mark at bottom-right */}
+                {/* Decorative quote mark */}
                 <div className="quote-mark">
-                  <img src="/img/Group.svg" />
+                  <img src="/img/Group.svg" alt="quote" />
                 </div>
               </article>
             ))}
@@ -218,12 +248,14 @@ export default function About() {
         </div>
       </section>
 
+      {/* ===============================
+          MISSION / VALUE / VISION
+      =============================== */}
       <div className="dvider"></div>
-      {/* Mission, Value, Vision */}
       <section className="about-mvv container">
         <div className="mvv-card">
           <div className="icon">
-            <img src="/img/vic1.svg" alt="img" />
+            <img src="/img/vic1.svg" alt="Mission" />
           </div>
           <h3>Mission</h3>
           <p>
@@ -232,9 +264,10 @@ export default function About() {
             that exceeds expectations.
           </p>
         </div>
+
         <div className="mvv-card active">
           <div className="icon">
-            <img src="/img/vic2.svg" alt="img" />
+            <img src="/img/vic2.svg" alt="Value" />
           </div>
           <h3>Value</h3>
           <p>
@@ -257,12 +290,13 @@ export default function About() {
             <p>
               <strong>Diversity</strong>
             </p>{" "}
-            Diversity We celebrate global cultures and inclusivity.
+            We celebrate global cultures and inclusivity.
           </p>
         </div>
+
         <div className="mvv-card">
           <div className="icon">
-            <img src="/img/vic3.svg" alt="img" />
+            <img src="/img/vic3.svg" alt="Vision" />
           </div>
           <h3>Vision</h3>
           <p>
@@ -271,6 +305,10 @@ export default function About() {
           </p>
         </div>
       </section>
+
+      {/* ===============================
+          FOOTER SECTION
+      =============================== */}
       <FooterSection />
     </div>
   );

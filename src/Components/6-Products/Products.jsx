@@ -8,6 +8,8 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import IosShareOutlinedIcon from "@mui/icons-material/IosShareOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
+import { Link } from "react-router-dom";
+
 /**
  * Products page
  * - Multi-select categories (checkboxes), colors (multi), sizes (multi)
@@ -412,7 +414,14 @@ export default function Products() {
         <div className="products-top">
           <div className="products-top-left">
             <div className="products-breadcrumb muted">
-              HOME &gt; PRODUCTS &gt; JACKETS &amp; COATS
+              <Link to="/" className="bc-home">
+                HOME
+              </Link>{" "}
+              &gt;{" "}
+              <Link to="/products" className="bc-home">
+                PRODUCTS
+              </Link>{" "}
+              &gt; JACKETS &amp; COATS
             </div>
           </div>
 
@@ -636,7 +645,7 @@ export default function Products() {
                         ))}
                       </div>
                     </div>
-                    <div style={{marginTop:"20px"}}>
+                    <div style={{ marginTop: "20px" }}>
                       <span className="products-size-label">Clothing</span>
                       <div className="products-sizes">
                         {sizesAvailable.map((sz) => (

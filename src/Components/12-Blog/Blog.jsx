@@ -74,7 +74,7 @@ const Blog = () => {
             HOME
           </Link>
           <span className="bc-sep">
-            <ArrowForwardIosIcon fontSize="12px" />
+            &gt;{" "}
           </span>
           <span className="bc-current">BLOGS</span>
         </nav>

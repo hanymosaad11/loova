@@ -72,9 +72,12 @@
    Responsive
 ========================= */
 @media (max-width: 768px) {
+  .order-confirmed-page {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
   .order-confirmed-page .breadcrumb {
-    margin: 2rem 0 3rem 2rem;
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .order-confirmed-page .confirmed-img {
@@ -83,5 +86,10 @@
 
   .order-confirmed-page .confirmed-title {
     font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .order-confirmed-page .breadcrumb {
+    font-size: 9px;
   }
 }

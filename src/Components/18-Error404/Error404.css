@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: -160px;
+  margin-bottom: -140px;
 }
 
 .error-page .error-content {
@@ -27,7 +27,7 @@
   width: 240px;
 }
 .error-page .error-eyes.eys2 {
-    top: 21%;
+  top: 21%;
   left: 81%;
   transform: translate(-50%, -50%);
   width: 160px;
@@ -90,10 +90,70 @@
 /* =========================
    Responsive
 ========================= */
+@media (max-width: 1090px) {
+  .error-page {
+    background-color: #a51e1e;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -15rem;
+  }
+
+  .error-page .error-content {
+    text-align: center;
+    position: relative;
+    padding-bottom: 10rem;
+  }
+
+  .error-page .error-eyes.eys2 {
+    top: 15%;
+    left: 81%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+  }
+}
+@media (max-width: 770px) {
+  .error-page {
+    background-color: #a51e1e;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -19rem;
+  }
+
+  .error-page .error-content {
+    text-align: center;
+    position: relative;
+    padding-bottom: 18rem;
+  }
+  .error-page .error-eyes.eys2 {
+    top: 11%;
+    left: 81%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+  }
+}
+
 @media (max-width: 600px) {
+  .error-page {
+    background-color: #a51e1e;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -22rem;
+  }
+
+  .error-page .error-content {
+    text-align: center;
+    position: relative;
+    padding-bottom: 19rem;
+  }
   .error-page .error-eyes {
     width: 100px;
-    top: 34%;
+    top: 13%;
   }
 
   .error-page .error-number img {
@@ -107,5 +167,19 @@
   .error-page .back-btn {
     padding: 0.6rem 1.5rem;
     font-size: 12px;
+  }
+  .error-page .error-eyes.eys2 {
+    top: 7%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+  }
+}
+@media (max-width: 500px) {
+  .error-page .error-eyes.eys2 {
+    top: 7%;
+    left: 77%;
+    transform: translate(-50%, -50%);
+    width: 80px;
   }
 }

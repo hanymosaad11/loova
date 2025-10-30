@@ -1,0 +1,128 @@
+/* خلفية شفافة تغطي الشاشة كلها */
+.size-chart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* البوكس نفسه */
+.size-chart-overlay .size-chart {
+  position: relative;
+  padding: 1rem;
+  max-width: 750px;
+  width: 90%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* الصورة */
+.size-chart-overlay .size-chart img {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* زر الإغلاق */
+.size-chart-overlay .close-btn {
+  position: absolute;
+  top: 6%;
+  left: 100px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  color: #f7b731;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.size-chart-overlay .close-btn:hover {
+  background: #f9f9f9;
+  transform: scale(1.1);
+}
+/* ================= MEDIA QUERIES ================= */
+
+/* 💻 Large screens (max 1200px) */
+@media (max-width: 1200px) {
+  .size-chart-overlay .size-chart {
+    max-width: 650px;
+  }
+  .size-chart-overlay .close-btn {
+    left: 80px;
+  }
+}
+
+/* 📱 Tablets (max 992px) */
+@media (max-width: 992px) {
+  .size-chart-overlay .size-chart {
+    max-width: 550px;
+  }
+  .size-chart-overlay .close-btn {
+    top: 5%;
+    left: 60px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+}
+
+/* 📱 Small tablets & large phones (max 768px) */
+@media (max-width: 768px) {
+  .size-chart-overlay .size-chart {
+    max-width: 450px;
+    width: 92%;
+  }
+  .size-chart-overlay .close-btn {
+    top: 4%;
+    left: 40px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+}
+
+/* 📱 Phones (max 576px) */
+@media (max-width: 576px) {
+  .size-chart-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+  }
+  .size-chart-overlay .size-chart {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+  }
+  .size-chart-overlay .size-chart img {
+    max-height: 75vh;
+  }
+  .size-chart-overlay .close-btn {
+    top: 10px;
+    left: 15px;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+}
+
+/* 📱 Extra small phones (max 400px) */
+@media (max-width: 400px) {
+  .size-chart-overlay .size-chart {
+    padding: 0.4rem;
+  }
+  .size-chart-overlay .close-btn {
+    top: 8px;
+    left: 10px;
+    width: 26px;
+    height: 26px;
+    font-size: 17px;
+  }
+}

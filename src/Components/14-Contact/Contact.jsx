@@ -1,7 +1,6 @@
 import React from "react";
 import "./Contact.css";
 import { Link } from "react-router-dom";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import FooterSection from "../5-FooterSection/FooterSection";
 
 export default function Contact() {
@@ -14,9 +13,7 @@ export default function Contact() {
           <Link to="/" className="bc-home">
             HOME
           </Link>
-          <span className="bc-sep">
-            <ArrowForwardIosIcon fontSize="10px" />
-          </span>
+          <span className="bc-sep">&gt; </span>
           <span className="bc-current">CONTACT US</span>
         </nav>
         <h1 className="hero-title">CONTACT US</h1>
@@ -63,7 +60,8 @@ export default function Contact() {
         </h2>
         <p>
           Whether you’re looking for solutions or want to explore opportunities,
-          we’re here to<br/> collaborate with you.
+          we’re here to
+          <br /> collaborate with you.
         </p>
         <form>
           <div className="form-row">
@@ -94,7 +92,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <FooterSection customClass="contact-footer"/>
+      <FooterSection customClass="contact-footer" />
     </section>
   );
 }

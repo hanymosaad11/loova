@@ -329,20 +329,179 @@ input[type="search"]::-webkit-search-cancel-button {
 /* =============================
    RESPONSIVE
 ============================= */
+/* ===========================================
+   🔹 EXTRA LARGE SCREENS (max-width: 1400px)
+=========================================== */
+@media (max-width: 1400px) {
+  .blog-section .hero-title {
+    font-size: 3.8rem;
+    letter-spacing: 3.8rem;
+  }
+  .blog-section .blog-container {
+    padding: 20px 30px;
+  }
+  .blog-section .sidebar {
+    width: 280px;
+  }
+}
+
+/* ===========================================
+   🔹 LARGE SCREENS (max-width: 1200px)
+=========================================== */
+@media (max-width: 1200px) {
+  .blog-section .hero-title {
+    font-size: 3.2rem;
+    letter-spacing: 2.8rem;
+    padding-left: 30px;
+  }
+  .blog-section .featured-img {
+    height: 320px;
+  }
+  .blog-section .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .blog-section .sidebar {
+    width: 260px;
+  }
+  .blog-section .filter-header {
+    gap: 7rem;
+  }
+}
+
+/* ===========================================
+   🔹 MEDIUM SCREENS (max-width: 992px)
+=========================================== */
 @media (max-width: 992px) {
+  .blog-section .blog-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .blog-section .main-content {
+    flex-direction: column-reverse;
+  }
+  .blog-section .sidebar {
+    width: 100%;
+    margin-top: 40px;
+  }
   .blog-section .featured {
     flex-direction: column;
   }
   .blog-section .featured-img {
     width: 100%;
+    height: 300px;
+  }
+  .blog-section .hero-title {
+    font-size: 2.8rem;
+    letter-spacing: 1.8rem;
+    padding-left: 0;
+    text-align: center;
+  }
+  .blog-section .hero-breadcrumb {
+    left: 3rem;
   }
 }
+
+/* ===========================================
+   🔹 TABLETS (max-width: 768px)
+=========================================== */
 @media (max-width: 768px) {
-  .blog-section .blog-container {
-    flex-direction: column;
+  .blog-section .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
-  .blog-section .sidebar {
-    position: relative;
-    top: auto;
+  .blog-section .filter-container {
+    padding: 25px 15px;
+  }
+  .blog-section .section-title {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .blog-section .featured-excerpt {
+    font-size: 14px;
+  }
+  .blog-section .search-box {
+    width: 90%;
+  }
+  .blog-section .hero-title {
+    font-size: 2.5rem;
+    letter-spacing: 1rem;
+  }
+}
+
+/* ===========================================
+   🔹 SMALL TABLETS (max-width: 600px)
+=========================================== */
+@media (max-width: 600px) {
+  .blog-section .post-grid {
+    grid-template-columns: 1fr;
+  }
+  .blog-section .featured-img {
+    height: 260px;
+  }
+  .blog-section .filter-header {
+    gap: 5rem;
+  }
+  .blog-section .filter-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+  .blog-section .load-more button {
+    padding: 8px 25px;
+    font-size: 13px;
+  }
+  .blog-section .hero-breadcrumb {
+    left: 2rem;
+    font-size: 12px;
+  }
+}
+
+/* ===========================================
+   🔹 MOBILE (max-width: 480px)
+=========================================== */
+@media (max-width: 480px) {
+  .blog-section .hero-title {
+    font-size: 2rem;
+    letter-spacing: 0.7rem;
+    padding-top: 6rem;
+  }
+  .blog-section .search-box {
+    margin: 1.5rem auto;
+  }
+  .blog-section .post-body h4 {
+    font-size: 15px;
+  }
+  .blog-section .post-body p {
+    font-size: 13px;
+  }
+  .blog-section .filter-container {
+    padding: 20px 10px;
+  }
+}
+
+/* ===========================================
+   🔹 SMALL MOBILE (max-width: 400px)
+=========================================== */
+@media (max-width: 400px) {
+  .blog-section .hero-title {
+    font-size: 1.6rem;
+    letter-spacing: 0.4rem;
+  }
+  .blog-section .hero-breadcrumb {
+    left: 1.2rem;
+    font-size: 11px;
+  }
+  .blog-section .post-grid {
+    gap: 14px;
+  }
+  .blog-section .filter-title {
+    font-size: 13px;
+  }
+  .blog-section .filter-badge {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+  .blog-section .load-more button {
+    font-size: 12px;
+    padding: 7px 20px;
   }
 }

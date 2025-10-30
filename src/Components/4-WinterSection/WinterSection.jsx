@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./WinterSection.css";
-
 import EastOutlinedIcon from "@mui/icons-material/EastOutlined";
 import KeyboardBackspaceOutlinedIcon from "@mui/icons-material/KeyboardBackspaceOutlined";
 
+// ============================
+// Testimonials Data
+// ============================
 const testimonials = [
   {
     id: 1,
@@ -36,47 +38,53 @@ const testimonials = [
 ];
 
 export default function WinterSection() {
-  // carousel state
-  const [slidesToShow, setSlidesToShow] = useState(
-    window.innerWidth < 600 ? 1 : 2
-  );
+  // ============================
+  // State and Refs
+  // ============================
+  const [slidesToShow, setSlidesToShow] = useState(window.innerWidth < 650 ? 1 : 2);
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  // wrapper ref used to compute pixel translation
   const wrapperRef = useRef(null);
   const [translateX, setTranslateX] = useState(0);
 
-  // update slidesToShow on resize
+  // ============================
+  // Handle resize to update slides count
+  // ============================
   useEffect(() => {
     const onResize = () => {
-      const newShow = window.innerWidth < 600 ? 1 : 2;
-      setSlidesToShow(newShow);
-      // clamp index if needed
-      setCurrentIndex((idx) =>
-        Math.min(idx, Math.max(0, testimonials.length - newShow))
-      );
+      let newShow = 3;
+  if (window.innerWidth < 400) newShow = 1;
+  else if (window.innerWidth < 900) newShow = 2;
+  setSlidesToShow(newShow);
+  setCurrentIndex((idx) => Math.min(idx, Math.max(0, testimonials.length - newShow)));
     };
+
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // compute translateX (pixels) when currentIndex or slidesToShow change
+  // ============================
+  // Update translateX when index or slide count changes
+  // ============================
   useEffect(() => {
     if (!wrapperRef.current) return;
     const wrapperWidth = wrapperRef.current.offsetWidth;
     const cardWidth = wrapperWidth / slidesToShow;
     setTranslateX(-currentIndex * cardWidth);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, slidesToShow]);
 
+  // ============================
+  // Navigation handlers
+  // ============================
   const maxIndex = Math.max(0, testimonials.length - slidesToShow);
+  const prev = () => setCurrentIndex((i) => Math.max(0, i - slidesToShow));
+  const next = () => setCurrentIndex((i) => Math.min(maxIndex, i + slidesToShow));
 
-  const prev = () => setCurrentIndex((i) => Math.max(0, i - 1));
-  const next = () => setCurrentIndex((i) => Math.min(maxIndex, i + 1));
-
+  // ============================
+  // Component JSX
+  // ============================
   return (
     <section className="winter-section">
-      {/* TOP HERO (image with rounded corners + play button) */}
+      {/* ================= HERO SECTION ================= */}
       <div className="winter-hero">
         <div className="hero-title">
           <h2>Winter Collections</h2>
@@ -90,13 +98,12 @@ export default function WinterSection() {
             className="hero-image"
           />
           <div className="overlay"></div>
+
+          {/* Play Button */}
           <button
             className="hero-play"
             aria-label="Play video"
-            onClick={() => {
-              // put your play handler here (open modal / play video)
-              console.log("Play clicked");
-            }}
+            onClick={() => console.log("Play clicked")}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M8 5v14l11-7L8 5z" fill="#222" />
@@ -105,7 +112,7 @@ export default function WinterSection() {
         </div>
       </div>
 
-      {/* TESTIMONIALS HEADER + arrows */}
+      {/* ================= TESTIMONIALS HEADER ================= */}
       <div className="testimonials-header">
         <h3>WHAT CLIENTS SAYS ABOUT US</h3>
 
@@ -118,52 +125,50 @@ export default function WinterSection() {
           >
             <KeyboardBackspaceOutlinedIcon fontSize="small" />
           </button>
+
           <button
             className="ctrl ctrl-right"
             onClick={next}
             aria-label="Next testimonials"
             disabled={currentIndex >= maxIndex}
           >
-            <EastOutlinedIcon  fontSize="small"/>
+            <EastOutlinedIcon fontSize="small" />
           </button>
         </div>
       </div>
 
-      {/* TESTIMONIALS CAROUSEL */}
+      {/* ================= TESTIMONIALS SLIDER ================= */}
       <div className="testimonials-wrapper" ref={wrapperRef}>
         <div
           className="testimonial-track"
           style={{
             transform: `translateX(${translateX}px)`,
-            // provide slidesToShow variable for card width calc
             ["--slidesToShow"]: slidesToShow,
           }}
         >
           {testimonials.map((t) => (
-            <article
-              key={t.id}
-              className="testimonial-card"
-              aria-label={`Review by ${t.name}`}
-            >
+            <article key={t.id} className="testimonial-card" aria-label={`Review by ${t.name}`}>
               <p className="testimonial-text">“{t.text}”</p>
 
               <div className="testimonial-meta">
                 <div className="avatar">
                   <img src={t.avatar} alt={t.name} />
                 </div>
+
                 <div className="meta-text">
                   <strong className="meta-name">{t.name}</strong>
                   <span className="meta-role">{t.role}</span>
                 </div>
               </div>
 
-              {/* subtle large quotes mark at bottom-right */}
-              <div  className="quote-mark"><img src="/img/Group.svg"/></div>
+              {/* Decorative quote mark */}
+              <div className="quote-mark">
+                <img src="/img/Group.svg" alt="quote mark" />
+              </div>
             </article>
           ))}
         </div>
       </div>
-      
     </section>
   );
 }

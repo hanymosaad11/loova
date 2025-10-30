@@ -17,7 +17,7 @@ const PrivacyPolicy = () => {
               HOME
             </Link>
             <span className="bc-sep">
-              <ArrowForwardIosIcon fontSize="12px" />
+              &gt;{" "}
             </span>
             <span className="bc-current">PRIVACY POLICY</span>
           </nav>

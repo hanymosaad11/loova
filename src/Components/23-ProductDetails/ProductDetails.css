@@ -140,7 +140,7 @@
 .pd-container .star {
   width: 20px;
   height: 20px;
-  fill: #FFA500;
+  fill: #ffa500;
 }
 
 .pd-container .compare {
@@ -172,7 +172,7 @@
 }
 
 .pd-container .discount {
-  background: #FF9C00;
+  background: #ff9c00;
   color: #fff;
   font-weight: 700;
   font-size: 12px;
@@ -190,7 +190,7 @@
 
 .pd-container .pd-label {
   font-size: 15px;
-  color: #9C9895;
+  color: #9c9895;
   margin-bottom: 8px;
 }
 
@@ -295,14 +295,14 @@
 /* ---------------- NOTE BOX ---------------- */
 .pd-container .note-box {
   margin-top: 18px;
-  box-shadow: 0  4px 4px rgba(0, 0, 0, 0.211);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.211);
   padding: 20px 0 20px 40px;
   border-radius: 8px;
 }
 
 .pd-container .note-title {
   font-weight: bold;
-  color: #FF9C00;
+  color: #ff9c00;
   font-size: 15px;
 }
 
@@ -312,35 +312,41 @@
   color: #000000;
 }
 
-/* ---------------- RESPONSIVE DESIGN ---------------- */
-@media (max-width: 980px) {
-  .pd-inner {
-    flex-direction: column;
-    align-items: center;
+
+@media (max-width: 1300px) {
+  .pd-container {
+    padding: 25px 30px;
   }
 
-  .pd-main-image {
-    width: 420px;
-    height: 420px;
+  .pd-container .pd-inner {
+    gap: 20px;
   }
-}
 
-@media (max-width: 520px) {
   .pd-container .pd-main-image {
-    width: 320px;
-    height: 320px;
+    width: 450px;
+    height: 450px;
+  }
+
+  .pd-container .pd-thumbs {
+    height: 450px;
   }
 
   .pd-container .pd-thumb {
-    width: 72px;
-    height: 72px;
+    width: 120px;
+    height: calc(450px / 3 - 6px);
   }
 }
-/* ✅ Responsive Design */
+
+/* --------- Medium Screens (Tablets / Small Laptops) --------- */
 @media (max-width: 992px) {
-  .pd-container .product-details {
+  .pd-container {
+    padding: 20px;
+  }
+
+  .pd-container .pd-inner {
     flex-direction: column;
     align-items: center;
+    gap: 40px;
   }
 
   .pd-container .pd-left {
@@ -348,28 +354,149 @@
     align-items: center;
   }
 
+  .pd-container .pd-main-image {
+    width: 400px;
+    height: 400px;
+  }
+
   .pd-container .pd-thumbs {
     flex-direction: row;
     justify-content: center;
+    align-items: center;
+    height: auto;
     width: 100%;
-    margin-top: 15px;
     gap: 10px;
   }
 
-  .pd-container .pd-thumbs img,
-  .pd-container .pd-thumbs video {
-    width: 30%;
-    height: auto;
+  .pd-container .pd-thumb {
+    width: 90px;
+    height: 90px;
   }
 
-  .pd-container .pd-main {
-    width: 90%;
+  .pd-container .pd-right {
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .pd-container .pd-rating {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .pd-container .pd-price {
+    justify-content: center;
+  }
+
+  .pd-container .cta-row {
+    justify-content: center !important;
+    flex-wrap: wrap;
+  }
+
+  .pd-container .stock {
+    margin-left: 0;
   }
 }
 
+/* --------- Small Tablets --------- */
+@media (max-width: 768px) {
+  .pd-container .pd-main-image {
+    width: 320px;
+    height: 320px;
+  }
+
+  .pd-container .pd-thumb {
+    width: 70px;
+    height: 70px;
+  }
+
+  .pd-container .pd-title {
+    font-size: 26px;
+  }
+
+  .pd-container .price-big {
+    font-size: 24px;
+  }
+
+  .pd-container .price-old {
+    font-size: 18px;
+  }
+
+  .pd-container .discount {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .pd-container .note-box {
+    padding: 16px;
+  }
+}
+
+/* --------- Mobile --------- */
 @media (max-width: 576px) {
-  .pd-container .pd-thumbs img,
-  .pd-container .pd-thumbs video {
-    width: 28%;
+  .pd-container {
+    padding: 15px;
+  }
+
+  .pd-container .breadcrumb {
+    margin: 1rem 0 2rem 1rem;
+    font-size: 12px;
+  }
+
+  .pd-container .pd-main-image {
+    width: 280px;
+    height: 280px;
+  }
+
+  .pd-container .pd-thumb {
+    width: 65px;
+    height: 65px;
+  }
+
+  .pd-container .pd-title {
+    font-size: 22px;
+  }
+
+  .pd-container .pd-desc {
+    font-size: 12px;
+  }
+
+  .pd-container .add-btn {
+    padding: 8px 24px;
+    font-size: 12px;
+  }
+
+  .pd-container .note-box {
+    text-align: center;
+    padding: 15px;
+  }
+}
+
+/* --------- Very Small Phones --------- */
+@media (max-width: 400px) {
+  .pd-container .pd-main-image {
+    width: 240px;
+    height: 240px;
+  }
+
+  .pd-container .pd-thumb {
+    width: 58px;
+    height: 58px;
+  }
+
+  .pd-container .pd-title {
+    font-size: 20px;
+  }
+
+  .pd-container .pd-price {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pd-container .pd-right {
+    padding: 0;
+  }
+
+  .pd-container .pd-thumbs {
+    gap: 6px;
   }
 }

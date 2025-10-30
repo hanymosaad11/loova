@@ -1,9 +1,10 @@
 /* ==================== PROMO BANNER SECTION ==================== */
-
-.best-seller {
+.PromoSection {
   margin-bottom: 50px;
 }
-.best-seller .banner-grid {
+
+/* ---------- Main Grid ---------- */
+.PromoSection .banner-grid {
   display: flex;
   gap: 20px;
   margin: 40px auto;
@@ -11,8 +12,8 @@
   height: 500px;
 }
 
-/* Left Big Banner */
-.best-seller .banner-left {
+/* ---------- Left Big Banner ---------- */
+.PromoSection .banner-left {
   flex: 1;
   position: relative;
   border-radius: 1px;
@@ -20,21 +21,23 @@
   overflow: hidden;
 }
 
-.best-seller .banner-left .banner-img {
+.PromoSection .banner-left .banner-img {
   width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.best-seller .banner-content {
+.PromoSection .banner-content {
   position: absolute;
   text-align: center;
-  top: 30%;
-  left: 40%;
+  top: 40%;
+  left: 60%;
   color: #000;
   width: 400px;
+  transform: translate(-30%, -30%);
 }
 
-.best-seller .banner-subtitle {
+.PromoSection .banner-subtitle {
   font-family: "Qwigley", cursive;
   font-size: 3.6rem;
   font-style: italic;
@@ -42,12 +45,12 @@
   line-height: 30px;
 }
 
-.best-seller .banner-title {
+.PromoSection .banner-title {
   font-size: 3.2rem;
   font-weight: bold;
 }
 
-.best-seller .shop-btn {
+.PromoSection .shop-btn {
   background: var(--borderColor);
   color: #fff;
   border: none;
@@ -55,23 +58,28 @@
   cursor: pointer;
   border-radius: 6px;
   font-weight: bold;
+  transition: 0.3s;
 }
 
-/* Right Side */
-.best-seller .banner-right {
+.PromoSection .shop-btn:hover {
+  background: var(--iconColor);
+}
+
+/* ---------- Right Side ---------- */
+.PromoSection .banner-right {
   display: flex;
-  width: 600px;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Top Row: two small banners */
-.best-seller .banner-top {
+/* Top Row (Two Small Banners) */
+.PromoSection .banner-top {
   display: flex;
   gap: 10px;
 }
 
-.best-seller .banner-small {
+.PromoSection .banner-small {
   width: 100%;
   height: 250px;
   position: relative;
@@ -79,29 +87,29 @@
   background: #f5f5f5;
 }
 
-.best-seller .banner-small img {
+.PromoSection .banner-small img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
 
-/* Bottom: one wide banner */
-.best-seller .banner-wide {
+/* Bottom Wide Banner */
+.PromoSection .banner-wide {
   width: 100%;
   position: relative;
   overflow: hidden;
   background: #f5f5f5;
 }
 
-.best-seller .banner-wide img {
+.PromoSection .banner-wide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Discount Badge */
-.best-seller .discount-badge {
+/* ---------- Discount Badge ---------- */
+.PromoSection .discount-badge {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -110,11 +118,10 @@
   font-size: 12px;
   padding: 3px 8px;
   border-radius: 4px;
-
   z-index: 2;
 }
 
-.best-seller .banner-text {
+.PromoSection .banner-text {
   position: absolute;
   top: 45px;
   left: 10px;
@@ -123,3 +130,196 @@
   z-index: 2;
 }
 
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1300px) {
+  .PromoSection .banner-content {
+    top: 40%;
+    left: 55%;
+  }
+  .PromoSection .banner-subtitle {
+    font-size: 2.8rem;
+  }
+
+  .PromoSection .banner-title {
+    font-size: 2.5rem;
+  }
+}
+/* --- Large Tablets --- */
+@media (max-width: 1024px) {
+  .PromoSection .banner-grid {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 30px;
+  }
+
+  .PromoSection .banner-left,
+  .PromoSection .banner-right {
+    width: 100%;
+    height: auto;
+  }
+
+  .PromoSection .banner-left .banner-img,
+  .PromoSection .banner-small img,
+  .PromoSection .banner-wide img {
+    height: auto;
+    max-height: 500px;
+  }
+  .PromoSection .banner-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .PromoSection .banner-content {
+    position: absolute;
+    top: 45%;
+    left: 65%;
+    transform: translate(-50%, -35%);
+    width: 70%;
+  }
+
+  .PromoSection .banner-subtitle {
+    font-size: 3.2rem;
+  }
+
+  .PromoSection .banner-title {
+    font-size: 2.8rem;
+  }
+  .PromoSection .banner-wide {
+    width: 100%;
+    height: 300px;
+  }
+}
+
+/* --- Tablets --- */
+@media (max-width: 768px) {
+  .PromoSection .banner-grid {
+    gap: 15px;
+    width: 95%;
+  }
+
+  .PromoSection .banner-left {
+    height: 400px;
+  }
+
+  .PromoSection .banner-small {
+    height: 200px;
+  }
+
+  .PromoSection .banner-content {
+    top: 40%;
+    left: 65%;
+    transform: translate(-50%, -40%);
+    width: 80%;
+  }
+
+  .PromoSection .shop-btn {
+    padding: 0.5rem 2rem;
+  }
+  .PromoSection .banner-wide {
+    width: 100%;
+    height: 250px;
+  }
+}
+
+/* --- Mobile Phones --- */
+@media (max-width: 576px) {
+  .PromoSection .banner-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .PromoSection .banner-left {
+    height: 350px;
+  }
+
+  .PromoSection .banner-right {
+    width: 100%;
+  }
+
+  .PromoSection .banner-top {
+    flex-direction: column;
+  }
+
+  .PromoSection .banner-small,
+  .PromoSection .banner-wide {
+    height: 180px;
+  }
+
+  .PromoSection .banner-content {
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+
+  .PromoSection .banner-subtitle {
+    font-size: 2rem;
+  }
+
+  .PromoSection .banner-title {
+    font-size: 2.2rem;
+  }
+
+  .PromoSection .shop-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1.5rem;
+  }
+}
+@media (max-width: 400px) {
+  .PromoSection .banner-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .PromoSection .banner-left {
+    height: 350px;
+  }
+
+  .PromoSection .banner-right {
+    width: 100%;
+  }
+
+  .PromoSection .banner-top {
+    flex-direction: column;
+  }
+
+  .PromoSection .banner-small,
+  .PromoSection .banner-wide {
+    height: 180px;
+  }
+
+  .PromoSection .banner-content {
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+
+  .PromoSection .banner-subtitle {
+    font-size: 1.7rem;
+  }
+
+  .PromoSection .banner-title {
+    font-size: 1.4rem;
+  }
+
+  .PromoSection .shop-btn {
+    font-size: 0.6rem;
+    padding: 0.3rem 1.1rem;
+  }
+}
+@media (max-width: 300px) {
+  .PromoSection .banner-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .PromoSection .banner-title {
+    font-size: 1rem;
+  }
+   .PromoSection .shop-btn {
+    font-size: 0.5rem;
+    padding: 0.3rem 1.1rem;
+  }
+}
